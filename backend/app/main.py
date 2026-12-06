@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from backend.app.routes.health import router as health_router
 
 app = FastAPI(
     title="CivicSense API",
@@ -7,18 +8,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-
-@app.get("/")
-def home():
-    return {
-        "message": "Welcome to CivicSense!",
-        "status": "API is running successfully"
-    }
+app.include_router(health_router)
 
 
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "project": "CivicSense"
-    }
